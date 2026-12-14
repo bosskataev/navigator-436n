@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Знак навигатора — варианты</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/navigator.css">
+</head>
+<body>
+  <div class="shell">
+    <main id="main">
+      <h1>Знак навигатора: три варианта</h1>
+      <p class="lead">Конструкция семейства: сетка 24, штрих 2,6, незамкнутая окружность радиуса 8 и один элемент, проходящий через разрыв. Для сравнения внизу — знаки ЭИОС и «Экзамена НОК».</p>
+
+      <section class="card" aria-labelledby="v1">
+        <h2 id="v1">1. «Маршрут» — ломаная с двумя узлами выходит через разрыв</h2>
+        <div class="logo-variants">
+          <div class="top"><div class="top__in"><span class="brand"><span class="brand__sign" aria-hidden="true"></span><span class="brand__text"><span class="brand__mark">Навигатор квалификаций</span><span class="brand__org">по приказу Минздрава России № 436н</span></span></span></div></div>
+          <div class="logo-row">
+            <span class="logo-cell"><span class="sign-box"><span class="sign sign--1"></span></span><span class="logo-cap">36 px</span></span>
+            <span class="logo-cell"><span class="sign sign--1 sign--plain"></span><span class="logo-cap">24 px</span></span>
+            <span class="logo-cell"><span class="sign-box sign-box--bw"><span class="sign sign--1"></span></span><span class="logo-cap">чёрно-белый</span></span>
+            <span class="logo-cell"><span class="sign sign--1 sign--plain sign--big"></span><span class="logo-cap">96 px</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="v2">
+        <h2 id="v2">2. «Развилка» — путь расходится на два внутри окружности</h2>
+        <div class="logo-variants">
+          <div class="top"><div class="top__in"><span class="brand"><span class="brand__sign brand__sign--v2" aria-hidden="true"></span><span class="brand__text"><span class="brand__mark">Навигатор квалификаций</span><span class="brand__org">по приказу Минздрава России № 436н</span></span></span></div></div>
+          <div class="logo-row">
+            <span class="logo-cell"><span class="sign-box"><span class="sign sign--2"></span></span><span class="logo-cap">36 px</span></span>
+            <span class="logo-cell"><span class="sign sign--2 sign--plain"></span><span class="logo-cap">24 px</span></span>
+            <span class="logo-cell"><span class="sign-box sign-box--bw"><span class="sign sign--2"></span></span><span class="logo-cap">чёрно-белый</span></span>
+            <span class="logo-cell"><span class="sign sign--2 sign--plain sign--big"></span><span class="logo-cap">96 px</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="v3">
+        <h2 id="v3">3. «Стрелка» — указатель без древка, остриё в разрыве окружности — выбран (в шапке и фавиконе)</h2>
+        <div class="logo-variants">
+          <div class="top"><div class="top__in"><span class="brand"><span class="brand__sign brand__sign--v3" aria-hidden="true"></span><span class="brand__text"><span class="brand__mark">Навигатор квалификаций</span><span class="brand__org">по приказу Минздрава России № 436н</span></span></span></div></div>
+          <div class="logo-row">
+            <span class="logo-cell"><span class="sign-box"><span class="sign sign--3"></span></span><span class="logo-cap">36 px</span></span>
+            <span class="logo-cell"><span class="sign sign--3 sign--plain"></span><span class="logo-cap">24 px</span></span>
+            <span class="logo-cell"><span class="sign-box sign-box--bw"><span class="sign sign--3"></span></span><span class="logo-cap">чёрно-белый</span></span>
+            <span class="logo-cell"><span class="sign sign--3 sign--plain sign--big"></span><span class="logo-cap">96 px</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="fav">
+        <h2 id="fav">Фавикон</h2>
+        <p>Квадрат цвета <code>--brand</code> (слива 700) со скруглением как у знака в шапке, знак варианта 3 «Стрелка» белым штрихом. Файл <code>logo/favicon.svg</code>.</p>
+        <div class="logo-row">
+          <span class="logo-cell"><img class="favicon-img favicon-img--16" src="favicon.svg" alt="Фавикон, 16 px"><span class="logo-cap">16 px</span></span>
+          <span class="logo-cell"><img class="favicon-img favicon-img--32" src="favicon.svg" alt="Фавикон, 32 px"><span class="logo-cap">32 px</span></span>
+          <span class="logo-cell"><img class="favicon-img favicon-img--96" src="favicon.svg" alt="Фавикон, 96 px"><span class="logo-cap">96 px</span></span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="cmp">
+        <h2 id="cmp">Сравнение с соседями по семейству</h2>
+        <div class="logo-row">
+          <span class="logo-cell"><span class="sign-box"><span class="sign sign--eios"></span></span><span class="logo-cap">ЭИОС, «Э»</span></span>
+          <span class="logo-cell"><span class="sign-box"><span class="sign sign--nok"></span></span><span class="logo-cap">НОК, галочка</span></span>
+          <span class="logo-cell"><span class="sign-box"><span class="sign sign--1"></span></span><span class="logo-cap">1</span></span>
+          <span class="logo-cell"><span class="sign-box"><span class="sign sign--2"></span></span><span class="logo-cap">2</span></span>
+          <span class="logo-cell"><span class="sign-box"><span class="sign sign--3"></span></span><span class="logo-cap">3</span></span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

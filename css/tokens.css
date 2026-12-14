@@ -1,0 +1,161 @@
+/* Навигатор квалификаций · токены. Копия токенов семейства ЭИОС / «Экзамен НОК»
+   (electronic_information_and_educational_environment/static/css/tokens.css) с одним отличием:
+   фирменное семейство цвета — «слива» вместо петроля. Имена ролей и шкалы не меняются.
+   Правила: DESIGN_SYSTEM.md. Компоненты берут значения только отсюда. */
+
+:root {
+  color-scheme: light;
+
+  /* ── Примитивы: палитра ─────────────────────────────────────────────── */
+  /* Слива — фирменный цвет навигатора. Ступени стоят на тех же местах, что петроль и индиго. */
+  --c-plum-950: #241027;
+  --c-plum-900: #391a3d;
+  --c-plum-800: #4a2350;
+  --c-plum-700: #5b2b5f;
+  --c-plum-600: #744079;
+  --c-plum-300: #cdb0d0;
+  --c-plum-200: #e0cde2;
+  --c-plum-100: #efe4f0;
+  --c-plum-50: #f7f1f7;
+  /* Бумага — тёплые нейтральные. */
+  --c-white: #ffffff;
+  --c-paper-50: #faf9f6;
+  --c-paper-100: #f3f1ec;
+  --c-paper-200: #e6e3dc;
+  --c-paper-300: #d3cfc6;
+  --c-paper-400: #8c887f;
+  /* Чернила — холодные тёмные. */
+  --c-ink-900: #15252b;
+  --c-ink-600: #55626a;
+  /* Латунь — редкий знак отличия: линейки, отметка текущего раздела. */
+  --c-brass-600: #8a6a2b;
+  --c-brass-400: #b89650;
+  --c-brass-100: #f5eedf;
+  /* Статусы. */
+  --c-green-700: #1c6a43;
+  --c-green-100: #e5f2ea;
+  --c-amber-800: #855000;
+  --c-amber-100: #fbf0db;
+  --c-red-700: #a1281f;
+  --c-red-100: #fbe9e6;
+  --c-blue-700: #1d5a8c;
+  --c-blue-100: #e5eff8;
+  --c-focus: #b25e05;
+
+  /* ── Роли: цвет ─────────────────────────────────────────────────────── */
+  --bg: var(--c-paper-50);
+  --surface: var(--c-white);
+  --surface-sunken: var(--c-paper-100);
+  --surface-hover: var(--c-plum-50);
+  --ink: var(--c-ink-900);
+  --muted: var(--c-ink-600);
+  --line: var(--c-paper-200);
+  --line-strong: var(--c-paper-400);
+  --brand: var(--c-plum-700);
+  --brand-strong: var(--c-plum-900);
+  --brand-ink: var(--c-white);
+  --brand-soft: var(--c-plum-100);
+  --brand-line: var(--c-plum-200);
+  --accent: var(--c-brass-400);
+  --accent-ink: var(--c-brass-600);
+  --accent-soft: var(--c-brass-100);
+  --ok: var(--c-green-700);
+  --ok-soft: var(--c-green-100);
+  --warn: var(--c-amber-800);
+  --warn-soft: var(--c-amber-100);
+  --bad: var(--c-red-700);
+  --bad-soft: var(--c-red-100);
+  --info: var(--c-blue-700);
+  --info-soft: var(--c-blue-100);
+  --focus: var(--c-focus);
+
+  /* ── Роли: шрифт ────────────────────────────────────────────────────── */
+  --font: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Source Serif 4", "Iowan Old Style", Charter, "PT Serif", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: .8125rem;
+  --text-s: .875rem;
+  --text-m: 1rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.5rem;
+  --leading: 1.55;
+  --leading-tight: 1.2;
+  --measure: 70ch;
+
+  /* ── Отступы: шаг 4 px, в rem ───────────────────────────────────────── */
+  --s-1: .25rem;
+  --s-2: .5rem;
+  --s-3: .75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+
+  /* ── Форма, глубина, движение ───────────────────────────────────────── */
+  --radius-xs: 3px;
+  --radius-s: 6px;
+  --radius: 10px;
+  --radius-l: 14px;
+  --radius-pill: 999px;
+  --border: 1px;
+  --focus-w: 2px;
+  --shadow-2: 0 6px 20px -6px rgb(21 37 43 / .14), 0 2px 4px rgb(21 37 43 / .05);
+  --dur: .16s;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+
+  /* ── Каркас ─────────────────────────────────────────────────────────── */
+  --content-max: 1200px;
+  --side-w: 14.5rem;
+  --gutter: 1rem;
+  --target: 2.75rem; /* наименьшая область нажатия: 44 px */
+
+  font-size: 16px;
+}
+
+/* Версия для слабовидящих (ГОСТ Р 52872-2019): чёрное на белом, крупный гротеск, без теней.
+   Каждая цветовая роль переопределена здесь. */
+html.a11y {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-sunken: #ffffff;
+  --surface-hover: #ffffff;
+  --ink: #000000;
+  --muted: #000000;
+  --line: #000000;
+  --line-strong: #000000;
+  --brand: #000000;
+  --brand-strong: #000000;
+  --brand-ink: #ffffff;
+  --brand-soft: #ffffff;
+  --brand-line: #000000;
+  --accent: #000000;
+  --accent-ink: #000000;
+  --accent-soft: #ffffff;
+  --ok: #000000;
+  --ok-soft: #ffffff;
+  --warn: #000000;
+  --warn-soft: #ffffff;
+  --bad: #000000;
+  --bad-soft: #ffffff;
+  --info: #000000;
+  --info-soft: #ffffff;
+  --focus: #000000;
+  --font-display: var(--font);
+  --text-xl: 1.375rem;
+  --text-3xl: 2.125rem;
+  --border: 2px;
+  --focus-w: 4px;
+  --shadow-2: none;
+  --dur: 0s;
+  --side-w: 12.5rem;
+  font-size: 21px;
+  letter-spacing: .02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0s; }
+}

@@ -1,0 +1,5 @@
+# Служебные файлы проекта, в публичный репозиторий не входят
+BUILD_SPEC.md
+DESIGN_SYSTEM.md
+data/legal_basis.md
+.DS_Store

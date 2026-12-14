@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Навигатор квалификаций</title>
+  <meta name="description" content="Траектории квалификации медицинских и фармацевтических работников по приказу Минздрава России № 436н">
+  <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/navigator.css">
+  <script src="js/a11y-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="top">
+    <div class="top__in">
+      <a class="brand" href="./">
+        <span class="brand__sign" aria-hidden="true"></span>
+        <span class="brand__text">
+          <span class="brand__mark">Навигатор квалификаций</span>
+          <span class="brand__org">по приказу Минздрава России № 436н</span>
+        </span>
+      </a>
+      <div class="top__tools">
+        <button type="button" class="link" id="a11y-toggle" aria-pressed="false">Версия для слабовидящих</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <main id="main" tabindex="-1">
+      <div class="intro">
+        <h1>Как получить квалификацию по специальности</h1>
+        <p class="lead">Укажите образование, ординатуру и профессиональную переподготовку (ПП), которые у вас уже есть, и выберите специальность. Навигатор покажет цепочки шагов по квалификационным требованиям приказа № 436н.</p>
+      </div>
+
+      <div class="layout">
+        <form class="stack layout__form" id="form" novalidate>
+          <section class="card" aria-labelledby="edu-h">
+            <h2 id="edu-h">Ваше образование</h2>
+
+            <fieldset>
+              <legend>Уровень</legend>
+              <div class="choices--inline">
+                <label class="choice"><input type="radio" name="level" value="vo" checked> Высшее</label>
+                <label class="choice"><input type="radio" name="level" value="spo"> Среднее профессиональное</label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label for="base">Базовое образование</label>
+              <p class="helptext" id="base-help">Навигатор учитывает одно базовое образование. Если у вас есть и высшее, и среднее профессиональное образование или второе высшее (кроме магистратуры ниже), рассчитайте варианты отдельно.</p>
+              <select id="base" name="base" aria-describedby="base-help" disabled></select>
+            </div>
+
+            <div id="base-level-block" hidden>
+              <label for="base-level">Уровень вашего образования</label>
+              <p class="helptext" id="base-level-help">Выбранный вариант объединяет несколько уровней, а строки приказа называют уровни по отдельности. Без уточнения такие строки помечены «не хватает данных».</p>
+              <select id="base-level" aria-describedby="base-level-help"></select>
+            </div>
+
+            <div>
+              <label for="base-year">Год окончания базового образования</label>
+              <p class="helptext" id="base-year-help">Необязательно. Нужен для строк «для лиц, освоивших образовательную программу до (после) …».</p>
+              <input id="base-year" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" class="w-year" data-help="base-year-help" aria-describedby="base-year-help">
+              <p class="field-error" id="base-year-err" hidden></p>
+            </div>
+
+            <div id="res-block">
+              <label for="res-input" id="res-label">Ординатура или интернатура</label>
+              <p class="helptext" id="res-help">Можно выбрать несколько специальностей. У каждой укажите вид подготовки: часть строк приказа требует именно ординатуру.</p>
+              <div class="pick" data-pick="res"></div>
+              <ul class="chosen" id="res-chosen" aria-label="Выбранные ординатуры"></ul>
+            </div>
+
+            <div id="second-block">
+              <label for="second" id="second-label">Магистратура (второе высшее)</label>
+              <p class="helptext" id="second-help">Необязательно. Нужна для некоторых строк приказа, например для «Управления сестринской деятельностью» после бакалавриата «Сестринское дело».</p>
+              <select id="second" name="second" aria-describedby="second-help" disabled></select>
+              <label for="second-year" class="label-sub">Год окончания магистратуры</label>
+              <input id="second-year" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" class="w-year" data-help="second-help" aria-describedby="second-help">
+              <p class="field-error" id="second-year-err" hidden></p>
+            </div>
+
+            <div>
+              <label for="pp-input" id="pp-label">Профессиональная переподготовка</label>
+              <p class="helptext" id="pp-help">Специальности, квалификацию по которым вы получили через переподготовку. Год окончания и объём в часах необязательны, но без них часть строк помечена «не хватает данных».</p>
+              <div class="pick" data-pick="pp"></div>
+              <ul class="chosen" id="pp-chosen" aria-label="Выбранные переподготовки"></ul>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="target-h">
+            <h2 id="target-h">Целевая специальность</h2>
+            <div>
+              <label for="target-input" id="target-label">Специальность</label>
+              <p class="helptext" id="target-help">Начните вводить название: «Кардиология — п. I.27».</p>
+              <div class="pick" data-pick="target"></div>
+              <p class="muted small target-point" id="target-point" hidden></p>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="opts-h">
+            <h2 id="opts-h">Условия расчёта</h2>
+            <fieldset>
+              <legend>Квалификация, полученная через переподготовку, для следующей переподготовки</legend>
+              <label class="choice"><input type="radio" name="interp" value="A" checked> А — засчитывается (по умолчанию)</label>
+              <label class="choice"><input type="radio" name="interp" value="B"> Б — не засчитывается</label>
+            </fieldset>
+            <p class="helptext" id="interp-text"></p>
+            <details class="basis" id="basis">
+              <summary><span>Нормативное обоснование</span></summary>
+              <div id="basis-body"></div>
+            </details>
+            <div id="new-res-block">
+              <label class="choice"><input type="checkbox" id="new-res"> Показывать пути через новую ординатуру</label>
+              <p class="helptext">Включено по умолчанию, если ординатуры у вас нет.</p>
+            </div>
+          </section>
+        </form>
+
+        <section class="layout__result" aria-labelledby="result-h">
+          <h2 id="result-h">Результат</h2>
+          <div id="summary" class="summary" aria-live="polite"><p class="loading">Загружается граф специальностей</p></div>
+          <p class="assume" id="assume" hidden></p>
+          <div id="result"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div id="foot">
+      <p>Источник текста: приказ Минздрава России от 14.05.2026 № 436н «Об утверждении квалификационных требований к медицинским и фармацевтическим работникам».</p>
+      <p>Навигатор показывает основание каждого вывода: «по тексту приказа», «не хватает данных» или «требуется консультация» (только там, где приказ оставляет вопрос открытым). Аккредитацию специалиста навигатор не проверяет.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
